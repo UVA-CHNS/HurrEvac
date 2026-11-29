@@ -37,12 +37,14 @@
     var mode = $('dl-mode').value;
     $('dl-status').replaceChildren();
     if (mode === 'full') {
+      window.hevodTrack('download/full', 'Full database download');
       getBlob('data/' + cfg.workbook).then(function (b) { save(b, cfg.workbook); },
         function () { alertBox('The data file is not available right now.', 'danger'); });
       return;
     }
     var sel = checked();
     if (!sel.length) { alertBox('Select at least one event first.', 'warning'); return; }
+    window.hevodTrack('download/partial', 'Partial download: ' + sel.length + (sel.length === 1 ? ' hurricane' : ' hurricanes'));
     var name = ($('dl-file-name').value || '').trim().replace(/[^\w\-]+/g, '_').replace(/^_+|_+$/g, '') || 'selected_hurricanes';
     if (sel.length === 1) {
       getBlob(xlsxOf(sel[0])).then(function (b) { save(b, name + '.xlsx'); },

@@ -1,6 +1,3 @@
-"""Settings shared by the HEvOD pipeline and the static site export."""
-
-
 WORKBOOK_NAME = "HEvOD_2014-2026_Website.xlsx"
 
 TIMEZONES = [

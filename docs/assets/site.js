@@ -3,12 +3,13 @@
   'use strict';
 
   var SITE_TITLE = 'HEvOD: Hurricane Evacuation Order Database';
-  var QUALTRICS_URL = 'https://virginiahsd.co1.qualtrics.com/jfe/form/SV_a9odTuEwE17Ejci';
+  var FEEDBACK_FORM = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x4A0ewc3c0iLd-IWczplrGMoL60c0E9PnRvqqwqNyadUMktWSzQyNlpKWlc4UUE5V0FWNFNCRlNKVCQlQCN0PWcu';
+  var GOATCOUNTER = 'https://hevod.goatcounter.com/count';   // visit analytics (cookie-free); not loaded on localhost
   var NAV = [
     { id: 'home', label: 'Home', href: 'index.html' },
     { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', blank: true },
     { id: 'downloads', label: 'Download', href: 'downloads.html' },
-    { id: 'contribute', label: 'Contribute', href: QUALTRICS_URL, blank: true },
+    { id: 'contribute', label: 'Contribute', href: FEEDBACK_FORM, blank: true },
     { id: 'faqs', label: 'FAQs', href: 'faqs.html' }
   ];
 
@@ -17,6 +18,20 @@
     Object.keys(props || {}).forEach(function (k) { n.setAttribute(k, props[k]); });
     (kids || []).forEach(function (c) { n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
     return n;
+  }
+
+  // Page views come from the GoatCounter script; hevodTrack() logs custom events (downloads, hurricane picks).
+  var isLocal = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || location.protocol === 'file:';
+  window.hevodTrack = function (path, title) {
+    if (isLocal || !window.goatcounter || !window.goatcounter.count) { return; }
+    window.goatcounter.count({ path: path, title: title || path, event: true });
+  };
+  if (!isLocal) {
+    var gc = document.createElement('script');
+    gc.async = true;
+    gc.setAttribute('data-goatcounter', GOATCOUNTER);
+    gc.src = '//gc.zgo.at/count.js';
+    document.head.appendChild(gc);
   }
 
   var page = document.body.getAttribute('data-page') || 'home';

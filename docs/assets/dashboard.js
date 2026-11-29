@@ -5,6 +5,7 @@
 
   var THUMB = 20;                       // px, must match --thumb in hevod.css
   var cfg = null, GEOJSON = null, current = null, lastArgs = null, evCache = {};
+  var hidden = {}, legendRows = [], legendReset = null;      // hidden: order-type index -> true
 
   /* ------------------------------------------------------------------ helpers */
   var fmtCache = {};
@@ -76,6 +77,16 @@
     for (f in outL) {
       if (Object.prototype.hasOwnProperty.call(outL, f)) { out.push([f, outL[f][0], outL[f][1], fillL[f] || null]); }
     }
+    return out;
+  }
+
+  // drop switched-off order types (a county whose current order is hidden shows nothing) and their hover companions
+  function visibleState(state) {
+    var out = [];
+    state.forEach(function (o) {
+      if (hidden[o[1].ty]) { return; }
+      out.push([o[0], o[1], o[2], o[3] && !hidden[o[3][0].ty] ? o[3] : null]);
+    });
     return out;
   }
 
@@ -296,11 +307,46 @@
     });
   }
 
-  function swatch(st, dark) {
-    var n = el('span', 'sw'), c = styleColor(st, dark);
-    if (st.mode === 'fill') { n.style.background = c; n.style.border = '0'; }
+  function paintSwatch(n, st, dark) {
+    var c = styleColor(st, dark);
+    if (st.mode === 'fill') { n.style.background = c; n.style.border = '0'; n.style.boxSizing = ''; }
     else { n.style.background = 'transparent'; n.style.border = '3px solid ' + c; n.style.boxSizing = 'border-box'; }
-    return n;
+  }
+
+  function buildLegend() {
+    legendRows = cfg.styles.map(function (st, ty) {
+      var input = el('input', 'hv-legend-check');
+      input.type = 'checkbox';
+      input.checked = true;
+      input.setAttribute('aria-label', 'Show ' + st.name);
+      var sw = el('span', 'sw'), ct = el('span', 'ct', ['0']);
+      var row = el('label', 'hv-legend-item', [input, sw, el('span', 'nm', [st.name]), ct]);
+      input.addEventListener('change', function () {
+        if (input.checked) { delete hidden[ty]; } else { hidden[ty] = true; }
+        render();
+      });
+      return { row: row, input: input, sw: sw, ct: ct, st: st };
+    });
+    legendReset = el('button', 'hv-legend-reset', ['Show all']);
+    legendReset.type = 'button';
+    legendReset.hidden = true;
+    legendReset.addEventListener('click', function () { hidden = {}; render(); });
+    var box = $('legend-body');
+    box.replaceChildren.apply(box, legendRows.map(function (r) { return r.row; }).concat([legendReset]));
+  }
+
+  function updateLegend(all, dark) {
+    var counts = {};
+    all.forEach(function (o) { counts[o[1].ty] = (counts[o[1].ty] || 0) + 1; });
+    legendRows.forEach(function (r, ty) {
+      var n = counts[ty] || 0;
+      r.ct.textContent = String(n);
+      r.input.checked = !hidden[ty];
+      r.row.classList.toggle('is-off', !!hidden[ty]);
+      r.row.classList.toggle('is-zero', n === 0);
+      paintSwatch(r.sw, r.st, dark);
+    });
+    legendReset.hidden = !Object.keys(hidden).length;
   }
 
   /* ------------------------------------------------------------------ render */
@@ -312,7 +358,8 @@
     var cur = Math.min(Math.max(parseInt(slider.value, 10) || 0, 0), N - 1);
     var tick = ticks[cur], tp = parts(tick.t, tz);
 
-    var state = computeState(ev, tick.t);
+    var all = computeState(ev, tick.t);
+    var state = visibleState(all);
     lastArgs = { ev: ev, state: state, tz: tz, theme: th, tries: 0 };
     updateMap(lastArgs);
 
@@ -324,23 +371,14 @@
 
     $('slider-title').textContent = 'Public Advisories Time (Current Timezone: ' + tp.abbr + ')';
     var uniq = {};
-    state.forEach(function (o) { uniq[o[0]] = 1; });
+    all.forEach(function (o) { uniq[o[0]] = 1; });
     var nCty = Object.keys(uniq).length;
     var cap = 'Orders announced through ' + tp.full + ' · ' + nCty + (nCty === 1 ? ' county' : ' counties');
     if (tick.kind === 'pre') { cap += ' · includes orders announced before the first advisory'; }
     if (tick.kind === 'post') { cap += ' · includes orders announced after the last advisory'; }
     $('slider-caption').textContent = cap;
 
-    var counts = {};
-    state.forEach(function (o) { counts[o[1].ty] = (counts[o[1].ty] || 0) + 1; });
-    var items = Object.keys(counts).map(Number).sort(function (a, b) { return a - b; }).map(function (ty) {
-      return el('div', 'hv-legend-item', [
-        swatch(cfg.styles[ty], th === 'dark'), el('span', 'nm', [cfg.styles[ty].name]), el('span', 'ct', [String(counts[ty])])
-      ]);
-    });
-    if (!items.length) { items = [el('div', 'hv-legend-empty', ['No orders announced yet'])]; }
-    var lg = $('legend-body');
-    lg.replaceChildren.apply(lg, items);
+    updateLegend(all, th === 'dark');
   }
 
   /* ------------------------------------------------------------------ events */
@@ -383,9 +421,10 @@
         cfg.events.forEach(function (e) { sel.appendChild(new Option(e.name, e.name)); });
         cfg.timezones.forEach(function (t) { tzs.appendChild(new Option(t.label, t.value)); });
         sel.value = cfg.events[0].name;
+        buildLegend();
 
         return createMap().then(function () {
-          sel.addEventListener('change', function () { loadEvent(sel.value); });
+          sel.addEventListener('change', function () { window.hevodTrack('dashboard/event/' + sel.value, 'Hurricane selected: ' + sel.value); loadEvent(sel.value); });
           tzs.addEventListener('change', render);
           $('pad-slider').addEventListener('input', render);
           window.addEventListener('hevod-theme', render);
