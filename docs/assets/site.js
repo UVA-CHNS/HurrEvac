@@ -69,11 +69,11 @@
     window.dispatchEvent(new CustomEvent('hevod-theme', { detail: t }));
   });
 
-  var copyBtn = document.getElementById('copy-citation');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var msg = document.getElementById('copy-citation-msg');
-      var text = document.getElementById('citation-text').textContent;
+  // Each .hv-copy-btn copies the text of the element named in its data-target; the message goes in the next .hv-copy-msg.
+  document.querySelectorAll('.hv-copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var msg = btn.parentNode.querySelector('.hv-copy-msg');
+      var text = document.getElementById(btn.getAttribute('data-target')).textContent.replace(/\s+/g, ' ').trim();
       var done = function (ok) { msg.textContent = ok ? 'Copied!' : 'Press Ctrl+C to copy'; };
       var fallback = function () {
         var ta = document.createElement('textarea');
@@ -88,7 +88,7 @@
         navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
       } else { fallback(); }
     });
-  }
+  });
 
   document.querySelectorAll('.hv-faq-q').forEach(function (b) {
     b.addEventListener('click', function () {
