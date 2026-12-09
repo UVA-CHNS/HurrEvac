@@ -2,7 +2,7 @@
 
 This is a web application for visualizing evacuation orders issued for hurricanes that impacted the US from 2014 onwards. The site is static (plain HTML, CSS and JavaScript, with [Plotly.js](https://plotly.com/javascript/) drawing the map).
 
-The HEvOD website, including the interactive dashboard and data downloads, is available at: https://uva-chns.github.io/HurrEvac/
+The HEvOD website, including the interactive dashboard and data downloads, is available at: http://hurrevacorder.info/
 
 ## Instructions for running locally
 
