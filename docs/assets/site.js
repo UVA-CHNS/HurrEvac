@@ -1,15 +1,15 @@
-/* Shared page shell (header, navigation, footer), light/dark theme, citation copy button and FAQ toggles. */
+/* Shared page shell (header, navigation, footer), light/dark theme, analytics and FAQ toggles. */
 (function () {
   'use strict';
 
   var SITE_TITLE = 'HEvOD: Hurricane Evacuation Order Database';
-  var FEEDBACK_FORM = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=x4A0ewc3c0iLd-IWczplrGMoL60c0E9PnRvqqwqNyadUMktWSzQyNlpKWlc4UUE5V0FWNFNCRlNKVCQlQCN0PWcu';
   var GOATCOUNTER = 'https://hevod.goatcounter.com/count';   // visit analytics (cookie-free); not loaded on localhost
   var NAV = [
     { id: 'home', label: 'Home', href: 'index.html' },
-    { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html', blank: true },
+    { id: 'dashboard', label: 'Dashboard', href: 'dashboard.html' },
     { id: 'downloads', label: 'Download', href: 'downloads.html' },
-    { id: 'contribute', label: 'Contribute', href: FEEDBACK_FORM, blank: true },
+    { id: 'about', label: 'About', href: 'about.html' },
+    { id: 'contribute', label: 'Contribute', href: 'contribute.html' },
     { id: 'faqs', label: 'FAQs', href: 'faqs.html' }
   ];
 
@@ -43,11 +43,13 @@
     'aria-label': 'Switch between light and dark theme'
   }, [el('span', { 'class': 'ic-sun' }, ['☀']), el('span', { 'class': 'ic-moon' }, ['☾'])]);
 
-  var header = el('header', { 'class': 'hv-header' }, [el('a', { 'class': 'hv-title', href: 'index.html' }, [SITE_TITLE]), toggle]);
+  // The dashboard has no nav bar, so it gets a visible Home button next to the title.
+  var left = el('div', { 'class': 'hv-header-left' }, [el('a', { 'class': 'hv-title', href: 'index.html' }, [SITE_TITLE])]);
+  if (page === 'dashboard') { left.insertBefore(el('a', { 'class': 'hv-home-btn', href: 'index.html' }, ['Home']), left.firstChild); }
+  var header = el('header', { 'class': 'hv-header' }, [left, toggle]);
 
   var nav = el('nav', { id: 'hv-nav', 'class': 'hv-nav' }, NAV.map(function (n) {
     var a = el('a', { href: n.href, 'class': 'nav-link hv-navlink' + (n.id === page ? ' active' : '') }, [n.label]);
-    if (n.blank) { a.setAttribute('target', '_blank'); a.setAttribute('rel', 'noopener'); }
     return a;
   }));
 
@@ -69,26 +71,16 @@
     window.dispatchEvent(new CustomEvent('hevod-theme', { detail: t }));
   });
 
-  // Each .hv-copy-btn copies the text of the element named in its data-target; the message goes in the next .hv-copy-msg.
-  document.querySelectorAll('.hv-copy-btn').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var msg = btn.parentNode.querySelector('.hv-copy-msg');
-      var text = document.getElementById(btn.getAttribute('data-target')).textContent.replace(/\s+/g, ' ').trim();
-      var done = function (ok) { msg.textContent = ok ? 'Copied!' : 'Press Ctrl+C to copy'; };
-      var fallback = function () {
-        var ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        var ok = false;
-        try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-        document.body.removeChild(ta);
-        done(ok);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
-      } else { fallback(); }
-    });
-  });
+  // Home page headline numbers come from the stats written by the pipeline (the HTML holds the same numbers as a fallback).
+  var statBox = document.getElementById('hv-stats');
+  if (statBox) {
+    fetch('data/events.json').then(function (r) { return r.json(); }).then(function (c) {
+      statBox.querySelectorAll('[data-stat]').forEach(function (n) {
+        var v = c.stats && c.stats[n.getAttribute('data-stat')];
+        if (v != null) { n.textContent = Number(v).toLocaleString('en-US'); }
+      });
+    }).catch(function () { /* keep the fallback numbers */ });
+  }
 
   document.querySelectorAll('.hv-faq-q').forEach(function (b) {
     b.addEventListener('click', function () {

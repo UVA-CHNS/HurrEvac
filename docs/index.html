@@ -22,62 +22,60 @@
   <hr>
   <section class="hv-section">
     <h3 class="hv-h3 text-center">Welcome to HEvOD: Hurricane Evacuation Order Database</h3>
-    <div class="hv-lead">
-      <p>HEvOD is a comprehensive and standardized database of evacuation orders issued by state and local
-      government officials in response to the hurricanes that impacted the United States from 2014 and
-      onwards. The database features a detailed archive of evacuation orders at the county level
-      collected from multiple sources, including official websites and social media accounts of local and
-      state governments and government agencies, as well as news platforms. Corresponding to each evacuation
-      order, the database includes information on the type of the order (mandatory or voluntary), the announcement
-      date and time of the order, the effective date and time of the order, and the areas that were the target
-      of the order for evacuation. The database also includes information regarding the State of Emergency as
-      declared by the governors in response to the events.</p>
-    </div>
-    <p class="hv-lead">Please reach out to the project lead,
-      <a href="https://engineering.virginia.edu/faculty/majid-shafiee-jood" target="_blank" rel="noopener" style="text-decoration:none">Dr. Majid Shafiee-Jood</a>
-      (<a href="mailto:ms2dm@virginia.edu">ms2dm@virginia.edu</a>)
-      if you have inquiries, questions, suggestions, or feedback.</p>
+    <p class="hv-lead">HEvOD is a comprehensive and standardized database of evacuation orders issued by state and local
+      government officials in response to the hurricanes that impacted the United States from 2014 to 2026. It contains 
+      a detailed archive of evacuation orders at the county level collected from multiple sources, including official websites 
+      and social media accounts of local and state governments and government agencies, as well as news platforms. HEvOD is 
+      free for anyone to use. Explore the evacuation orders for each hurricane on the Dashboard, or download the data from 
+      the Download page. </p>
   </section>
 
-  <section class="hv-section">
-    <h4 class="hv-h4">Acknowledgement</h4>
+  <div id="hv-stats" class="hv-stats">
+    <div class="hv-stat"><span class="hv-stat-num" data-stat="hurricanes">33</span><span class="hv-stat-label">hurricanes</span></div>
+    <div class="hv-stat"><span class="hv-stat-num" data-stat="states">18</span><span class="hv-stat-label">states</span></div>
+    <div class="hv-stat"><span class="hv-stat-num" data-stat="counties">572</span><span class="hv-stat-label">counties</span></div>
+    <div class="hv-stat"><span class="hv-stat-num" data-stat="orders">922</span><span class="hv-stat-label">evacuation orders</span></div>
+  </div>
+
+
+  <div class="hv-tiles">
     <div>
+      <h4 class="hv-h4 text-center">Data Download</h4>
+      <hr>
+      <a href="downloads.html"><img src="assets/Download.PNG" alt="Go to the Data Download page" class="hv-tile-img"></a>
+      <p class="hv-tile-cap">Get the full Excel workbook, or pick the hurricanes you need.</p>
+    </div>
+    <div>
+      <h4 class="hv-h4 text-center">Dashboard</h4>
+      <hr>
+      <a href="dashboard.html"><img src="assets/Dashboard.PNG" alt="Open the Dashboard" class="hv-tile-img"></a>
+      <p class="hv-tile-cap">Explore the orders for each hurricane on a map, over time.</p>
+    </div>
+  </div>
+
+  <section class="hv-section">
+    <h4 class="hv-h4">Updates</h4>
+    <p>New data added: Hurricanes Beryl, Debby, Francine, Helene and Milton (2024) and Isaias (2026).
+      <a class="hv-more" href="about.html#updates">Read more</a></p>
+  </section>
+
+  <div class="hv-two">
+    <section class="hv-section">
+      <h4 class="hv-h4">Acknowledgement</h4>
       <p>This work was supported by the 
         <a href="https://wpo.noaa.gov/" target="_blank" rel="noopener" style="text-decoration:none">National Oceanic and Atmospheric Administration (NOAA) Weather Program Office</a>
         under award number NA25OARX459C0316-T1-01 (Project title: Integrating Mobility Data, Survey Responses, and Forecasting Information to Enhance Understanding of 
         Decision-Making During Hazardous Weather Events in Communities) and 
         <a href="https://environment.virginia.edu/" target="_blank" rel="noopener" style="text-decoration:none">UVA's Environmental Institute</a>.
       </p>
-    </div>
-  </section>
-
-  <section class="hv-section">
-    <h5 class="hv-h5">Cite HEvOD</h5>
-    <div class="hv-citation">
-      <p class="mb-1"><strong>Paper</strong></p>
-      <p id="citation-paper" class="mb-2">Anand, H., Alemazkoor, N., &amp; Shafiee-Jood, M. (2024). HEvOD: A database of hurricane evacuation orders in the United States. <em>Scientific Data, 11</em>(1), 270. <a href="https://www.nature.com/articles/s41597-024-03100-x" target="_blank" rel="noopener">https://www.nature.com/articles/s41597-024-03100-x</a></p>
-      <!-- <button type="button" class="hv-btn hv-btn-sm hv-copy-btn" data-target="citation-paper">Copy citation</button> -->
-      <!-- <span class="hv-copy-msg"></span> -->
-    </div>
-    <div class="hv-citation" style="margin-top: 12px;">
-      <p class="mb-1"><strong>Dataset</strong></p>
-      <p id="citation-data" class="mb-2">Anand, H., Alemazkoor, N., &amp; Shafiee-Jood, M. (2023). <em>HEvOD: Hurricane Evacuation Order Database</em> (Version 1) [Data set]. University of Virginia Dataverse. <a href="https://doi.org/10.18130/V3/ZGS4T4" target="_blank" rel="noopener">https://doi.org/10.18130/V3/ZGS4T4</a></p>
-      <!-- <button type="button" class="hv-btn hv-btn-sm hv-copy-btn" data-target="citation-data">Copy citation</button> -->
-      <!-- <span class="hv-copy-msg"></span> -->
-    </div>
-  </section>
-  
-  <div class="hv-tiles">
-    <div>
-      <h4 class="hv-h4 text-center">Data Download</h4>
-      <hr>
-      <a href="downloads.html"><img src="assets/Download.PNG" alt="Go to the Data Download page" class="hv-tile-img"></a>
-    </div>
-    <div>
-      <h4 class="hv-h4 text-center">Dashboard</h4>
-      <hr>
-      <a href="dashboard.html" target="_blank"><img src="assets/Dashboard.PNG" alt="Open the Dashboard" class="hv-tile-img"></a>
-    </div>
+    </section>
+    <section class="hv-section">
+      <h4 class="hv-h4">Cite and contact</h4>
+      <p>To cite HEvOD, see the <a href="about.html#cite">citation details</a>.</p>
+      <p>Questions or suggestions? Contact the project lead,
+        <a href="https://engineering.virginia.edu/faculty/majid-shafiee-jood" target="_blank" rel="noopener">Dr. Majid Shafiee-Jood</a>
+        (<a href="mailto:ms2dm@virginia.edu">ms2dm@virginia.edu</a>), or use the <a href="contribute.html">Contribute</a> page.</p>
+    </section>
   </div>
 </div>
 </main>

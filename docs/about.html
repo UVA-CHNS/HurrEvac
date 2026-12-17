@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>HEvOD - About</title>
+  <script>
+    (function () {
+      var t = 'light';
+      try { t = localStorage.getItem('hevod-theme') || 'light'; } catch (e) {}
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/hevod.css">
+</head>
+<body data-page="about">
+<div id="app-shell" class="app-shell">
+<main class="hv-main">
+<div class="hv-page">
+  <h2 class="hv-h2 text-center">About HEvOD</h2>
+  <hr>
+  <nav class="hv-contents" aria-label="On this page">
+    <a href="#summary">Summary</a><a href="#sources">Data and sources</a><a href="#use">Who can use it</a><a href="#updates">Updates</a><a href="#team">Developers and Contributors</a><a href="#cite">Cite HEvOD</a>
+  </nav>
+
+  <section class="hv-section" id="summary">
+    <h4 class="hv-h4">Summary</h4>
+    <p>HEvOD is a database of county-level hurricane evacuation orders in the United States, covering 33 hurricanes from 
+      2014 to 2026. Its 3,004 records span 18 states and 572 counties and include 513 mandatory and 409 voluntary 
+      evacuation orders, 165 lifted evacuation orders, and 1,867 state-of-emergency declarations by governors.</p>
+  </section>
+
+  <section class="hv-section" id="sources">
+    <h4 class="hv-h4">Data and sources</h4>
+    <p>The orders are collected from multiple sources: official websites and social media accounts of local and state 
+      governments and government agencies, as well as news platforms. Each evacuation order includes information on 
+      the type of the order (mandatory or voluntary), the announcement date and time of the order, the effective
+      date and time of the order, and the areas that were targeted for evacuation. The database also
+      records state of emergency declarations issued by the governors in response to each event.</p>
+  </section>
+
+  <section class="hv-section" id="use">
+    <h4 class="hv-h4">Who can use it and how</h4>
+    <p>HEvOD is free for researchers, emergency managers, policymakers, and anyone interested in hurricane preparedness. 
+      Use the <a href="dashboard.html">Dashboard</a> to explore the orders for each hurricane on a map and step through 
+      them over time. Use the <a href="downloads.html">Download</a> page to get the full Excel workbook (raw data) or only 
+      the hurricanes you select. If you use the data in your work, please cite the paper and dataset listed below.</p>
+  </section>
+
+  <section class="hv-section" id="updates">
+    <h4 class="hv-h4">Updates</h4>
+    <div class="hv-card hv-update">
+      <h5>2024&ndash;2026 data added</h5>
+      <h6>What was added</h6>
+      <ul>
+        <li>Six new hurricanes: Beryl, Debby, Francine, Helene and Milton (2024), and Isaias (2026).</li>
+        <li>824 new records across 13 states, with orders in 317 counties.</li>
+        <li>97 mandatory and 106 voluntary evacuation orders, covering 97 counties in total.</li>
+      </ul>
+      <h6>Highlights</h6>
+      <ul>
+        <li>Helene (2024) had the most mandatory orders of the six events (40 across 35 counties).</li>
+        <li>Debby (2024) had the widest reach, with orders in 8 states from Florida to New York.</li>
+        <li>Isaias (2026) is the first new event since 2024, with orders in AL, FL, LA and MS.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hv-section" id="team">
+    <h4 class="hv-h4">Developers and Contributors</h4>
+    <div class="hv-people">
+      <div class="hv-card hv-person">
+        <span class="hv-avatar" aria-hidden="true">UG</span>
+        <div>
+          <h5><a href="https://utkarsh-gangwal.github.io/website/" target="_blank" rel="noopener">Dr. Utkarsh Gangwal</a></h5>
+          <p class="hv-role">Postdoctoral Research Associate, University of Virginia</p>
+        </div>
+      </div>
+      <div class="hv-card hv-person">
+        <span class="hv-avatar" aria-hidden="true">HA</span>
+        <div>
+          <h5><a href="https://harsh-anand.live/" target="_blank" rel="noopener">Dr. Harsh Anand</a></h5>
+          <p class="hv-role">Data Scientist, Leidos</p>
+        </div>
+      </div>
+      <div class="hv-card hv-person">
+        <span class="hv-avatar" aria-hidden="true">NA</span>
+        <div>
+          <h5><a href="https://engineering.virginia.edu/faculty/negin-alemazkoor" target="_blank" rel="noopener">Dr. Negin Alemazkoor</a></h5>
+          <p class="hv-role">Assistant Professor, University of Virginia</p>
+        </div>
+      </div>
+      <div class="hv-card hv-person">
+        <span class="hv-avatar" aria-hidden="true">MS</span>
+        <div>
+          <h5><a href="https://engineering.virginia.edu/faculty/majid-shafiee-jood" target="_blank" rel="noopener">Dr. Majid Shafiee-Jood</a></h5>
+          <p class="hv-role">Assistant Professor, University of Virginia</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hv-section" id="cite">
+    <h4 class="hv-h4">Cite HEvOD</h4>
+    <div class="hv-card">
+      <p class="mb-1"><strong>Paper</strong></p>
+      <p class="mb-0">Anand, H., Alemazkoor, N., &amp; Shafiee-Jood, M. (2024). HEvOD: A database of hurricane evacuation orders in the United States. <em>Scientific Data, 11</em>(1), 270. <a href="https://www.nature.com/articles/s41597-024-03100-x" target="_blank" rel="noopener">https://www.nature.com/articles/s41597-024-03100-x</a></p>
+    </div>
+    <div class="hv-card">
+      <p class="mb-1"><strong>Dataset</strong></p>
+      <p class="mb-0">Anand, H., Alemazkoor, N., &amp; Shafiee-Jood, M. (2023). <em>HEvOD: Hurricane Evacuation Order Database</em> (Version 1) [Data set]. University of Virginia Dataverse. <a href="https://doi.org/10.18130/V3/ZGS4T4" target="_blank" rel="noopener">https://doi.org/10.18130/V3/ZGS4T4</a></p>
+    </div>
+  </section>
+</div>
+</main>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -3,7 +3,7 @@ HEvOD static site export. Run after rawData_processing.ipynb.
 
 Reads   data/temp/hurricane_processed.parquet, data/temp/PAD_processed.parquet, geojson-counties-fips.json,
         data/<workbook>.xlsx
-Writes  ../docs/data/   events.json, events/<event>.json, counties_subset.json, geo_meta.json,
+Writes  ../docs/data/   events.json (incl. headline stats), events/<event>.json, counties_subset.json, geo_meta.json,
                         <workbook>.xlsx, workbooks/<event>.xlsx (README sheet + one hurricane sheet each)
 
 Usage (from this folder):
@@ -154,6 +154,13 @@ def load_pad(path):
     pad = pd.read_parquet(path)
     pad["PAD_ms"] = to_epoch_ms(pad["Public Advisories Time UTC"])
     return pad.drop_duplicates(["Event Name", "PAD_ms"]).sort_values(["Event Name", "PAD_ms"]).reset_index(drop=True)
+
+
+def dataset_stats(df):
+    """Headline numbers shown on the Home page."""
+    evac = df["Order Type"].isin(["Mandatory evacuation order", "Voluntary evacuation order"])
+    return {"hurricanes": int(df["Event Name"].nunique()), "states": int(df["States"].nunique()),
+            "counties": int(df["FIPS"].nunique()), "orders": int(evac.sum())}
 
 
 def check_order_types(df):
@@ -397,7 +404,7 @@ def main():
         "styles": styles, "traceOf": trace_of, "nTraces": n, "outlineWidth": config.OUTLINE_WIDTH,
         "basemaps": config.BASEMAP_STYLES, "nhcOverrides": config.NHC_LINK_OVERRIDES,
         "timezones": [{"value": v, "label": l} for v, l in config.TIMEZONES],
-        "workbook": config.WORKBOOK_NAME, "events": events,
+        "workbook": config.WORKBOOK_NAME, "events": events, "stats": dataset_stats(hur),
     }
     (out / "events.json").write_text(json.dumps(index, separators=(",", ":")), encoding="utf-8")
 
